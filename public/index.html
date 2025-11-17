@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Snap-Chef | Robotic healthy recipe bot</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__copy">
+        <p class="badge">Beta demo • Gemini Vision + Text</p>
+        <h1>Snap-Chef</h1>
+        <p class="subtitle">
+          Upload a pantry photo and let the robotic sous-chef propose a quick,
+          healthy meal using only what it sees.
+        </p>
+        <ul class="hero__list">
+          <li>Understands every ingredient in the shot</li>
+          <li>Answers only in English with a robotic-chef tone</li>
+          <li>Suggests nutrition boosts and add-ons</li>
+        </ul>
+      </div>
+      <div class="hero__card" id="status-card">
+        <p class="hero__label">System status</p>
+        <p class="hero__value">Waiting for image…</p>
+        <p class="hero__hint">Gemini model: <span id="model-label">gemini-1.5-flash</span></p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>1. Provide a photo</h2>
+        <p class="panel__hint">JPG, PNG, or SVG up to 8&nbsp;MB.</p>
+        <label class="uploader" id="dropzone">
+          <input type="file" accept="image/*" id="file-input" hidden />
+          <img src="/assets/sample-salad.svg" alt="Sample" />
+          <p>Drop an image or <span>browse files</span></p>
+        </label>
+        <div class="actions">
+          <button id="browse-btn">Choose photo</button>
+          <button id="sample-btn" class="ghost">Use sample greens</button>
+        </div>
+        <label class="text-field">
+          <span>Optional dietary preference</span>
+          <input type="text" id="goal-input" placeholder="e.g. high protein vegan" />
+        </label>
+        <button class="primary" id="analyze-btn">Ask Snap-Chef</button>
+        <p class="footnote">
+          The image is converted to Base64 in your browser and sent securely to the
+          local Node.js demo server. No images are stored.
+        </p>
+      </section>
+
+      <section class="panel" id="response-panel">
+        <h2>2. Result</h2>
+        <div class="result" id="result">
+          <p>Upload an image to receive a structured recipe card.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built for presentation purposes. Remember to add your own Gemini API key.</p>
+    </footer>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

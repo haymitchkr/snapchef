@@ -1,0 +1,10 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="200" height="200" rx="24" fill="#0f172a" />
+  <circle cx="100" cy="100" r="80" fill="#1f2937" />
+  <path d="M70 80C55 85 50 110 65 125C80 140 110 140 130 130C150 120 155 95 140 85C125 75 100 75 70 80Z" fill="#4ade80" />
+  <path d="M80 70C90 60 120 60 130 75C140 90 120 120 110 125C100 130 70 120 70 100C70 90 70 80 80 70Z" fill="#bbf7d0" />
+  <circle cx="90" cy="95" r="6" fill="#facc15" />
+  <circle cx="120" cy="110" r="8" fill="#f97316" />
+  <circle cx="110" cy="80" r="5" fill="#22d3ee" />
+  <text x="100" y="170" text-anchor="middle" fill="#e2e8f0" font-family="Space Grotesk" font-size="16">Sample greens</text>
+</svg>

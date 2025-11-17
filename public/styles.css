@@ -1,0 +1,249 @@
+:root {
+  color-scheme: light dark;
+  --bg: #050912;
+  --panel: #0f172a;
+  --text: #f1f5f9;
+  --muted: #9ba7c4;
+  --accent: #64ffda;
+  --accent-strong: #4ade80;
+  --border: rgba(255, 255, 255, 0.08);
+  font-family: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, rgba(100, 255, 218, 0.15), transparent 55%), var(--bg);
+  color: var(--text);
+  padding: 32px clamp(16px, 4vw, 72px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 70px);
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(100, 255, 218, 0.1);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
+}
+
+.hero__list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted);
+}
+
+.hero__card {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.6));
+  min-height: 160px;
+}
+
+.hero__value {
+  font-size: 32px;
+  margin: 8px 0;
+}
+
+.hero__hint {
+  color: var(--muted);
+  margin: 0;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 24px;
+  background: rgba(10, 15, 30, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.panel h2 {
+  margin-top: 0;
+}
+
+.panel__hint {
+  color: var(--muted);
+  margin-top: 0;
+}
+
+.uploader {
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.uploader img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+
+.uploader:hover,
+.uploader.dragover {
+  border-color: var(--accent);
+  background: rgba(100, 255, 218, 0.05);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 24px;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: inherit;
+  border-radius: 999px;
+  padding: 10px 18px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+button.primary {
+  width: 100%;
+  background: var(--accent);
+  color: #00332b;
+  margin-top: 12px;
+}
+
+button.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+#browse-btn {
+  background: var(--accent-strong);
+  color: #062619;
+}
+
+.text-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.text-field input {
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(4, 9, 20, 0.6);
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.result {
+  min-height: 240px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 16px;
+  background: rgba(4, 9, 20, 0.5);
+}
+
+.result__header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.recipe-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recipe-card h3 {
+  margin: 0;
+}
+
+.recipe-card ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.recipe-card li {
+  margin-bottom: 4px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.tag-list li {
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px;
+  }
+
+  .hero__card {
+    order: -1;
+  }
+}
